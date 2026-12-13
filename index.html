@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TenantGo: Landlord &amp; Rent App for Bangladesh</title>
+  <meta name="description" content="TenantGo keeps every tenant's rent, gas, WASA, electricity and other bills in one place, shows who has paid this month and reminds you before each due date. Free, offline, English and বাংলা.">
+  <meta name="theme-color" content="#4A3AFF">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TenantGo: the rent khata, now on your phone">
+  <meta property="og:description" content="Track house rent, bills and tenants. Reminders, PDF receipts, reports. Free, offline, English and বাংলা.">
+  <meta property="og:image" content="https://wpp-raqif-bassam.github.io/tenantgo-app/assets/og-image.jpg">
+  <meta property="og:url" content="https://wpp-raqif-bassam.github.io/tenantgo-app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Hind+Siliguri:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TenantGo",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "BusinessApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BDT" },
+    "inLanguage": ["en", "bn"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <filter id="ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+    </filter>
+  </svg>
+
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="brand" href="#main" aria-label="TenantGo home">
+        <img src="assets/icon-192.png" width="36" height="36" alt="">
+        <span>TenantGo</span>
+      </a>
+      <nav class="top__nav" aria-label="Sections">
+        <a href="#how" data-i18n="nav.how">How it works</a>
+        <a href="#bills" data-i18n="nav.bills">Bills</a>
+        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="top__actions">
+        <button class="lang" type="button" id="lang-toggle" lang="bn" aria-label="বাংলায় দেখুন">বাংলা</button>
+        <a class="btn btn--small js-play" href="#" data-i18n="nav.cta">Get the app</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">For house owners and landlords in Bangladesh</p>
+          <h1 class="display" data-i18n="hero.title">The rent khata, now on&nbsp;your&nbsp;phone.</h1>
+          <p class="lead" data-i18n="hero.lead">Keep every tenant's rent and bills (gas, WASA, electricity, cleaning, guard) in one place. See who has paid this month, record cash or bKash in seconds, and get a reminder before each due date.</p>
+          <div class="cta-row">
+            <a class="btn btn--play js-play" href="#">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.3-9.4-9.3-9.4Zm10.6 8.1 2.6-2.6L6.2 1.8c-.4-.2-.8-.3-1.1-.2l9.7 9.1Zm0 2.6-9.7 9.1c.3.1.7 0 1.1-.2l11.2-6.3-2.6-2.6Zm5.6-3.3-2.3-1.3-2.8 2.8 2.8 2.8 2.3-1.3c.9-.5.9-1.8 0-3Z"/></svg>
+              <span data-i18n="cta.play">Get it on Google Play</span>
+            </a>
+            <a class="btn btn--ghost" href="#how" data-i18n="hero.cta2">See how it works</a>
+          </div>
+          <p class="facts" data-i18n="hero.facts">Free · No ads · Works offline · English and বাংলা</p>
+        </div>
+
+        <figure class="khata" aria-labelledby="khata-cap">
+          <figcaption id="khata-cap" class="sr-only" data-i18n="khata.alt">Example rent ledger for December: three flats paid, two still due.</figcaption>
+          <div class="khata__page" aria-hidden="true">
+            <p class="khata__title" data-i18n="khata.title">Rent khata · December 2026</p>
+            <div class="khata__head">
+              <span data-i18n="khata.flat">Flat</span>
+              <span data-i18n="khata.tenant">Tenant</span>
+              <span class="num" data-i18n="khata.amount">Amount</span>
+            </div>
+            <ol class="khata__rows">
+              <li><span>A-101</span><span>Alice Rahman</span><span class="num">৳17,000</span><b class="stamp" style="--i:0" data-i18n="stamp.paid">Paid</b></li>
+              <li><span>A-102</span><span>Farhan Ahmed</span><span class="num">৳20,200</span><b class="stamp" style="--i:1" data-i18n="stamp.paid">Paid</b></li>
+              <li><span>A-201</span><span>Tanvir Hossain</span><span class="num">৳18,700</span><b class="stamp stamp--due" style="--i:2" data-i18n="stamp.due">Due</b></li>
+              <li><span>C-301</span><span>Rifat Chowdhury</span><span class="num">৳27,800</span><b class="stamp" style="--i:3" data-i18n="stamp.paid">Paid</b></li>
+              <li><span>C-401</span><span>Sharmin Akter</span><span class="num">৳23,300</span><b class="stamp stamp--due" style="--i:4" data-i18n="stamp.due">Due</b></li>
+            </ol>
+            <p class="khata__sum"><span data-i18n="khata.collected">Collected</span> <span class="num">৳65,000</span> <span class="khata__of" data-i18n="khata.of">of ৳107,000</span></p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 class="section-title" id="how-title" data-i18n="how.title">One rent month, start to finish</h2>
+        <ol class="month">
+          <li class="step">
+            <div class="step__copy">
+              <p class="step__when" data-i18n="s1.when">Move-in day</p>
+              <h3 data-i18n="s1.title">Write the tenant in once</h3>
+              <p data-i18n="s1.body">Add the flat, the tenant's phone and NID, the monthly rent and each bill, the advance they paid, and the day of the month they pay. TenantGo uses this every month after.</p>
+            </div>
+            <figure class="phone"><img src="assets/03-tenant-detail.webp" width="540" height="1072" loading="lazy" alt="Tenant profile with monthly bills and lease details" data-i18n-alt="s1.alt"></figure>
+          </li>
+          <li class="step">
+            <div class="step__copy">
+              <p class="step__when" data-i18n="s2.when">Before the due date</p>
+              <h3 data-i18n="s2.title">Get reminded, not surprised</h3>
+              <p data-i18n="s2.body">Your phone reminds you a few days before each tenant's due date, and you choose how many. The schedule shows every due date in the month on one calendar.</p>
+            </div>
+            <figure class="phone"><img src="assets/04-rent-schedule.webp" width="540" height="1072" loading="lazy" alt="Monthly rent schedule calendar" data-i18n-alt="s2.alt"></figure>
+          </li>
+          <li class="step">
+            <div class="step__copy">
+              <p class="step__when" data-i18n="s3.when">Collection day</p>
+              <h3 data-i18n="s3.title">See who has paid at a glance</h3>
+              <p data-i18n="s3.body">The dashboard splits the month into paid, pending and overdue. Record cash, bKash, Nagad or bank, in full or in part, and send the tenant a PDF receipt on WhatsApp.</p>
+            </div>
+            <figure class="phone"><img src="assets/01-dashboard.webp" width="540" height="1072" loading="lazy" alt="Dashboard showing collected rent and paid, pending and overdue flats" data-i18n-alt="s3.alt"></figure>
+          </li>
+          <li class="step">
+            <div class="step__copy">
+              <p class="step__when" data-i18n="s4.when">Month end</p>
+              <h3 data-i18n="s4.title">Know what came in</h3>
+              <p data-i18n="s4.body">Monthly and yearly reports list every tenant's payments. Export to PDF or Excel, and add expenses to see your net income.</p>
+            </div>
+            <figure class="phone"><img src="assets/05-reports.webp" width="540" height="1072" loading="lazy" alt="Reports with income, expenses and a six-month chart" data-i18n-alt="s4.alt"></figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band--tint" id="bills" aria-labelledby="bills-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="section-title" id="bills-title" data-i18n="bills.title">Every bill on its own line</h2>
+          <p class="lead" data-i18n="bills.body">Rent is rarely just rent. TenantGo keeps each charge separate, so the receipt shows the tenant exactly what they paid for.</p>
+          <ul class="ticks">
+            <li data-i18n="bills.p1">The advance (security deposit) is tracked, and can cover a short month.</li>
+            <li data-i18n="bills.p2">Part payments show exactly what is still owed.</li>
+            <li data-i18n="bills.p3">Paid several months ahead? Record them in one go.</li>
+          </ul>
+        </div>
+
+        <figure class="receipt" aria-labelledby="receipt-cap">
+          <figcaption id="receipt-cap" class="sr-only" data-i18n="receipt.alt">Example receipt: Alice Rahman, Flat A-101, November 2026, ৳17,000 paid by bKash.</figcaption>
+          <div class="receipt__paper" aria-hidden="true">
+            <p class="receipt__brand">TenantGo · <span data-i18n="receipt.no">Receipt</span> TG-0018</p>
+            <p class="receipt__who">Alice Rahman · <span data-i18n="khata.flat">Flat</span> A-101<br><span data-i18n="receipt.month">November 2026</span></p>
+            <dl class="receipt__lines">
+              <div><dt data-i18n="bill.rent">Rent</dt><dd>15,000</dd></div>
+              <div><dt data-i18n="bill.gas">Gas</dt><dd>500</dd></div>
+              <div><dt data-i18n="bill.wasa">WASA</dt><dd>300</dd></div>
+              <div><dt data-i18n="bill.elec">Electricity</dt><dd>1,200</dd></div>
+              <div><dt data-i18n="bill.clean">Cleaning</dt><dd>0</dd></div>
+              <div><dt data-i18n="bill.guard">Guard</dt><dd>0</dd></div>
+              <div><dt data-i18n="bill.misc">Miscellaneous</dt><dd>0</dd></div>
+              <div class="receipt__total"><dt data-i18n="bill.total">Total</dt><dd>৳17,000</dd></div>
+            </dl>
+            <p class="receipt__method"><span data-i18n="receipt.via">Paid by</span> <span class="chip" data-i18n="m.bkash">bKash</span></p>
+            <b class="stamp stamp--receipt" style="--i:0" data-i18n="stamp.paid">Paid</b>
+          </div>
+          <p class="methods"><span class="chip" data-i18n="m.cash">Cash</span><span class="chip" data-i18n="m.bkash">bKash</span><span class="chip" data-i18n="m.nagad">Nagad</span><span class="chip" data-i18n="m.bank">Bank</span></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--ink" aria-labelledby="bn-title" lang="bn">
+      <div class="wrap split split--media-first">
+        <figure class="phone phone--dark"><img src="assets/06-dashboard-bangla.webp" width="540" height="1072" loading="lazy" alt="বাংলায় TenantGo ড্যাশবোর্ড"></figure>
+        <div>
+          <h2 class="section-title display--bn" id="bn-title">সম্পূর্ণ বাংলায়</h2>
+          <p class="lead" data-i18n="bn.body" lang="en">Switch the whole app between English and Bangla with one tap: menus, dashboard, receipts and reports.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <h2 class="section-title" id="privacy-title" data-i18n="pv.title">Your khata stays on your phone</h2>
+        <div class="pillars">
+          <div>
+            <h3 data-i18n="pv.t1">Works without internet</h3>
+            <p data-i18n="pv.b1">Everything is saved on the phone, so TenantGo works offline.</p>
+          </div>
+          <div>
+            <h3 data-i18n="pv.t2">Nothing sent to us</h3>
+            <p data-i18n="pv.b2">We don't run a server that holds your tenants' details.</p>
+          </div>
+          <div>
+            <h3 data-i18n="pv.t3">Backups you control</h3>
+            <p data-i18n="pv.b3">Save a backup file to Google Drive, OneDrive or your phone, and restore it whenever you need.</p>
+          </div>
+        </div>
+        <p><a class="link" href="https://wpp-raqif-bassam.github.io/tenantgo-privacy/privacy-policy.html" data-i18n="pv.link">Read the privacy policy</a></p>
+      </div>
+    </section>
+
+    <section class="band band--tint" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 class="section-title" id="faq-title" data-i18n="faq.title">Questions landlords ask</h2>
+        <details>
+          <summary data-i18n="q1">Is TenantGo free?</summary>
+          <p data-i18n="a1">Yes. There are no ads and no subscription.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">Do I need internet?</summary>
+          <p data-i18n="a2">No. You only need internet to sign in with Google or to save a backup to an online drive.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">Can I try it before adding my own tenants?</summary>
+          <p data-i18n="a3">Yes. Sign in with <code>demo@tenantgo.app</code> and password <code>Demo@1234</code> to explore sample tenants.</p>
+        </details>
+        <details>
+          <summary data-i18n="q4">I own more than one building. Will it work?</summary>
+          <p data-i18n="a4">Yes. Add as many buildings and flats as you need, and filter the dashboard by building.</p>
+        </details>
+        <details>
+          <summary data-i18n="q5">What if I change phones?</summary>
+          <p data-i18n="a5">Make a backup from Settings, install TenantGo on the new phone and restore the backup file.</p>
+        </details>
+        <details>
+          <summary data-i18n="q6">Is there an iPhone version?</summary>
+          <p data-i18n="a6">Not yet. TenantGo runs on Android 7.0 or newer today; an iPhone version is planned.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing__inner">
+        <h2 class="display" id="closing-title" data-i18n="end.title">Put the notebook away.</h2>
+        <a class="btn btn--play btn--light js-play" href="#">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.3-9.4-9.3-9.4Zm10.6 8.1 2.6-2.6L6.2 1.8c-.4-.2-.8-.3-1.1-.2l9.7 9.1Zm0 2.6-9.7 9.1c.3.1.7 0 1.1-.2l11.2-6.3-2.6-2.6Zm5.6-3.3-2.3-1.3-2.8 2.8 2.8 2.8 2.3-1.3c.9-.5.9-1.8 0-3Z"/></svg>
+          <span data-i18n="cta.play">Get it on Google Play</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <p>© 2026 TenantGo · <span data-i18n="foot.made">Made in Dhaka</span></p>
+      <p>
+        <a href="https://wpp-raqif-bassam.github.io/tenantgo-privacy/privacy-policy.html" data-i18n="foot.privacy">Privacy policy</a>
+        · <a href="mailto:bassam146@gmail.com" data-i18n="foot.contact">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

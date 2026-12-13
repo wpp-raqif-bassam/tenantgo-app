@@ -99,8 +99,8 @@
   };
 
   const status = {
-    en: { sending: "Sending…", ok: "Message sent. You'll get a reply by email.", error: "The message didn't send. Check your connection and try again, or email bassam146@gmail.com." },
-    bn: { sending: "পাঠানো হচ্ছে…", ok: "মেসেজ পাঠানো হয়েছে। ইমেইলে উত্তর পাবেন।", error: "মেসেজ পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা bassam146@gmail.com-এ ইমেইল করুন।" }
+    en: { sending: "Sending…", slow: "Still sending. This can take up to a minute, please keep this page open.", ok: "Message sent. You'll get a reply by email.", error: "The message didn't send. Check your connection and try again, or email bassam146@gmail.com." },
+    bn: { sending: "পাঠানো হচ্ছে…", slow: "এখনও পাঠানো হচ্ছে। এক মিনিট পর্যন্ত লাগতে পারে, পেজটি খোলা রাখুন।", ok: "মেসেজ পাঠানো হয়েছে। ইমেইলে উত্তর পাবেন।", error: "মেসেজ পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা bassam146@gmail.com-এ ইমেইল করুন।" }
   };
 
   const meta = {
@@ -149,11 +149,16 @@
     button.disabled = true;
     formStatus.className = "contact__status";
     formStatus.textContent = text.sending;
+    // FormSubmit can take 30–90 s to answer; reassure the visitor, then give up after two minutes.
+    const slowTimer = setTimeout(() => { formStatus.textContent = text.slow; }, 6000);
+    const aborter = new AbortController();
+    const abortTimer = setTimeout(() => aborter.abort(), 120000);
     try {
       const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
         method: "POST",
         headers: { "Accept": "application/json" },
-        body: new FormData(form)
+        body: new FormData(form),
+        signal: aborter.signal
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
@@ -164,6 +169,8 @@
       formStatus.classList.add("is-error");
       formStatus.textContent = text.error;
     } finally {
+      clearTimeout(slowTimer);
+      clearTimeout(abortTimer);
       button.disabled = false;
     }
   });

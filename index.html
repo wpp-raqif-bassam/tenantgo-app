@@ -51,6 +51,7 @@
         <a href="#bills" data-i18n="nav.bills">Bills</a>
         <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="top__actions">
         <button class="lang" type="button" id="lang-toggle" lang="bn" aria-label="বাংলায় দেখুন">বাংলা</button>
@@ -234,6 +235,35 @@
       </div>
     </section>
 
+    <section class="band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap split contact">
+        <div>
+          <h2 class="section-title" id="contact-title" data-i18n="ct.title">Write to us</h2>
+          <p class="lead" data-i18n="ct.body">Found a problem, want a feature, or need help moving your tenants from a notebook? Send a message and you'll get a reply by email.</p>
+          <p class="contact__direct"><span data-i18n="ct.direct">Or email directly:</span> <a class="link" href="mailto:bassam146@gmail.com">bassam146@gmail.com</a></p>
+        </div>
+        <form class="contact__form" id="contact-form" action="https://formsubmit.co/bassam146@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="TenantGo website message">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>
+            <span data-i18n="ct.name">Your name</span>
+            <input type="text" name="name" autocomplete="name" required maxlength="80">
+          </label>
+          <label>
+            <span data-i18n="ct.email">Email address</span>
+            <input type="email" name="email" autocomplete="email" required maxlength="120">
+          </label>
+          <label>
+            <span data-i18n="ct.message">Message</span>
+            <textarea name="message" rows="5" required maxlength="2000"></textarea>
+          </label>
+          <button class="btn btn--play" type="submit" data-i18n="ct.send">Send message</button>
+          <p class="contact__status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="closing" aria-labelledby="closing-title">
       <div class="wrap closing__inner">
         <h2 class="display" id="closing-title" data-i18n="end.title">Put the notebook away.</h2>
@@ -250,7 +280,7 @@
       <p>© 2026 TenantGo · <span data-i18n="foot.made">Made in Dhaka</span></p>
       <p>
         <a href="https://wpp-raqif-bassam.github.io/tenantgo-privacy/privacy-policy.html" data-i18n="foot.privacy">Privacy policy</a>
-        · <a href="mailto:bassam146@gmail.com" data-i18n="foot.contact">Contact</a>
+        · <a href="#contact" data-i18n="foot.contact">Contact</a>
       </p>
     </div>
   </footer>

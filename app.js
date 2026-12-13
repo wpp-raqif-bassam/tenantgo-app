@@ -87,7 +87,20 @@
     "end.title": "খাতাটা এবার তুলে রাখুন।",
     "foot.made": "ঢাকায় তৈরি",
     "foot.privacy": "প্রাইভেসি পলিসি",
-    "foot.contact": "যোগাযোগ"
+    "foot.contact": "যোগাযোগ",
+    "nav.contact": "যোগাযোগ",
+    "ct.title": "আমাদের লিখুন",
+    "ct.body": "কোনো সমস্যা পেয়েছেন, নতুন কোনো ফিচার চান, নাকি খাতা থেকে ভাড়াটিয়াদের তথ্য অ্যাপে তুলতে সাহায্য লাগবে? মেসেজ পাঠান, ইমেইলে উত্তর পাবেন।",
+    "ct.direct": "অথবা সরাসরি ইমেইল করুন:",
+    "ct.name": "আপনার নাম",
+    "ct.email": "ইমেইল ঠিকানা",
+    "ct.message": "মেসেজ",
+    "ct.send": "মেসেজ পাঠান"
+  };
+
+  const status = {
+    en: { sending: "Sending…", ok: "Message sent. You'll get a reply by email.", error: "The message didn't send. Check your connection and try again, or email bassam146@gmail.com." },
+    bn: { sending: "পাঠানো হচ্ছে…", ok: "মেসেজ পাঠানো হয়েছে। ইমেইলে উত্তর পাবেন।", error: "মেসেজ পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা bassam146@gmail.com-এ ইমেইল করুন।" }
   };
 
   const meta = {
@@ -126,4 +139,32 @@
   if (initial === "bn") apply("bn");
 
   toggle.addEventListener("click", () => apply(document.documentElement.lang === "bn" ? "en" : "bn"));
+
+  const form = document.getElementById("contact-form");
+  const formStatus = document.getElementById("contact-status");
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const text = status[document.documentElement.lang === "bn" ? "bn" : "en"];
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    formStatus.className = "contact__status";
+    formStatus.textContent = text.sending;
+    try {
+      const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
+      form.reset();
+      formStatus.classList.add("is-ok");
+      formStatus.textContent = text.ok;
+    } catch {
+      formStatus.classList.add("is-error");
+      formStatus.textContent = text.error;
+    } finally {
+      button.disabled = false;
+    }
+  });
 })();

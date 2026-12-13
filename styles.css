@@ -20,7 +20,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--paper);
@@ -289,6 +289,46 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
 .faq details p { padding-bottom: 1.2rem; color: var(--ink-soft); max-width: 40rem; }
 code { font-family: var(--f-mono); font-size: .92em; background: var(--white); padding: .1rem .35rem; border-radius: 5px; }
 
+/* Contact: the form is a khata slip, with a margin rule and fields written on ruled lines. */
+.contact { align-items: start; }
+.contact__direct { color: var(--ink-soft); }
+.contact__form {
+  position: relative;
+  display: grid; gap: 1.4rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem 1.75rem 3.25rem;
+  box-shadow: 0 18px 40px -24px rgba(27, 15, 94, .35);
+}
+.contact__form::before { content: ""; position: absolute; top: 0; bottom: 0; left: 2rem; width: 1.5px; background: var(--margin); }
+.contact__form label { display: grid; gap: .35rem; }
+.contact__form label > span {
+  font-family: var(--f-display); font-variation-settings: "wdth" 78; font-weight: 640;
+  font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft);
+}
+:lang(bn) .contact__form label > span { letter-spacing: 0; text-transform: none; font-variation-settings: "wdth" 90; font-size: 1rem; }
+.contact__form input, .contact__form textarea {
+  font: 400 1.05rem/1.6 var(--f-body); color: var(--ink);
+  background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--rule); border-radius: 0;
+  padding: .35rem 0;
+  width: 100%;
+}
+.contact__form textarea {
+  resize: vertical; min-height: 8.5rem;
+  background-image: repeating-linear-gradient(transparent 0 calc(1.68rem - 1px), var(--rule) calc(1.68rem - 1px) 1.68rem);
+  line-height: 1.68rem; padding: 0;
+}
+.contact__form input:focus, .contact__form textarea:focus { outline: none; border-bottom-color: var(--violet); }
+.contact__form input:focus-visible, .contact__form textarea:focus-visible { box-shadow: 0 2px 0 var(--violet); }
+.contact__form button { justify-self: start; border: 0; cursor: pointer; }
+.contact__form button[disabled] { opacity: .6; cursor: progress; }
+.contact__status:empty { display: none; }
+.contact__status { font-weight: 600; }
+.contact__status.is-ok { color: var(--stamp); }
+.contact__status.is-error { color: var(--due); }
+
 /* Closing */
 .closing { background: var(--violet); color: var(--white); padding-block: clamp(4rem, 8vw, 6.5rem); }
 .closing__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
@@ -315,6 +355,9 @@ code { font-family: var(--f-mono); font-size: .92em; background: var(--white); p
   .khata__rows li { font-size: .92rem; }
   .khata__rows li .stamp { right: 4.6rem; font-size: .85rem; }
   .cta-row .btn { width: 100%; justify-content: center; }
+  .contact__form { padding: 1.5rem 1.1rem 1.4rem 2.6rem; }
+  .contact__form::before { left: 1.6rem; }
+  .contact__form button { justify-self: stretch; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
